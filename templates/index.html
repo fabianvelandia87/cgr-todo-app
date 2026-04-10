@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>To‑Do App — Azure Lab</title>
+  <style>
+    body { font-family: Arial; max-width: 600px; margin: 2rem auto; }
+    .done { text-decoration: line-through; color: #999; }
+  </style>
+</head>
+<body>
+  <h1>Mis tareas</h1>
+
+  <form action="/add" method="post">
+    <input name="title" placeholder="Nueva tarea..." required>
+    <button type="submit">Agregar</button>
+  </form>
+
+  <ul>
+    {% for task in tasks %}
+      <li class="{{ 'done' if task.done else '' }}">
+        {{ task.title }}
+        {% if not task.done %}
+          <a href="/done/{{ task.id }}">Completar</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
