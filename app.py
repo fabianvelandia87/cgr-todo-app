@@ -2,11 +2,11 @@ from flask import Flask, render_template, request, redirect
 from models import db, Task
 from dotenv import load_dotenv
 import os
+
 load_dotenv()
 
 app = Flask(__name__)
 
-# Leer la conexión a BD desde variable de entorno
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
